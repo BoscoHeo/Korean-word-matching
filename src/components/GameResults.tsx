@@ -52,27 +52,27 @@ export const GameResults: React.FC<GameResultsProps> = ({
     <div className="max-w-3xl mx-auto py-6 px-4">
       <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden">
         {/* Celebration / Summary Header */}
-        <div className={`p-8 sm:p-10 text-white text-center relative overflow-hidden ${
+        <div className={`p-5 sm:p-10 text-slate-900 text-center relative overflow-hidden ${
           isPartial
-            ? 'bg-gradient-to-br from-slate-700 via-slate-800 to-indigo-900'
-            : 'bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700'
+            ? 'bg-slate-100 border-b border-slate-200'
+            : 'bg-blue-50 border-b border-blue-200'
         }`}>
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-xs sm:text-sm font-bold mb-3">
-            <Sparkles className="w-4 h-4 text-amber-300" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200 text-blue-700 text-xs sm:text-sm font-bold mb-3">
+            <Sparkles className="w-4 h-4 text-amber-800" />
             <span>{selectedPages.join(', ')} {isPartial ? '중단 기록' : '완료'}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">
             {isPartial ? `👍 수고했어요, ${studentName} 학생!` : `🎉 참 잘했어요, ${studentName} 학생!`}
           </h2>
-          <p className="text-blue-100 text-sm sm:text-base">
+          <p className="text-slate-600 text-sm sm:text-base">
             {isPartial
               ? `중간에 학습을 중단하였지만, 진행한 ${completedWords}개 어휘(${totalWords}개 중) 데이터가 안전하게 저장되었습니다.`
               : '모든 단어 카드의 짝을 완벽하게 맞췄습니다. 학습 데이터가 자동으로 기록되었습니다.'}
           </p>
 
-          <div className="mt-6 inline-block px-5 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20">
-            <span className="text-base font-extrabold text-amber-300">
+          <div className="mt-6 inline-block px-5 py-2 rounded-2xl bg-white border border-blue-200">
+            <span className="text-base font-extrabold text-amber-800">
               {evalGrade.title}
             </span>
           </div>

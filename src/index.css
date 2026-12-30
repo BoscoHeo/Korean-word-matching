@@ -1,1 +1,45 @@
 @import "tailwindcss";
+
+/* Bosco teacher/student shared visual palette. */
+@theme {
+  --color-blue-50: #eaf4ff;
+  --color-blue-100: #dcecff;
+  --color-blue-200: #c3ddfa;
+  --color-blue-500: #1677ed;
+  --color-blue-600: #0b65d4;
+  --color-blue-700: #1260c4;
+  --color-blue-800: #123f88;
+  --color-blue-900: #172b4d;
+  --color-indigo-50: #eaf4ff;
+  --color-indigo-200: #c3ddfa;
+  --color-indigo-600: #0b65d4;
+  --color-indigo-700: #1260c4;
+  --color-slate-50: #f8fbff;
+  --color-slate-100: #eff6fd;
+  --color-slate-200: #dce7f3;
+  --color-slate-300: #b0c3d8;
+  --color-slate-400: #58708f;
+  --color-slate-500: #58708f;
+  --color-slate-600: #455d7c;
+  --color-slate-700: #294263;
+  --color-slate-800: #172b4d;
+  --color-slate-900: #071747;
+  --font-sans: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+#root :is(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #1260c4;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .bosco-header { justify-content: space-between; }
+  .bosco-nav { order: 3; flex-basis: 100%; justify-content: space-between; }
+  .bosco-nav > button { flex: 1; min-height: 44px; justify-content: center; padding-inline: 4px; gap: 4px; white-space: nowrap; font-size: 12px; }
+  .bosco-nav > button svg { flex-shrink: 0; }
+  .bosco-header > div:last-child button { min-height: 44px; min-width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

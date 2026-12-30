@@ -104,19 +104,19 @@ export const GameSetup: React.FC<GameSetupProps> = ({
     <div className="max-w-3xl mx-auto py-6 px-4">
       <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
         {/* Card Banner */}
-        <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 p-6 sm:p-8 text-white">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md mb-3">
+        <div className="bg-blue-50 border-b border-slate-200 p-6 sm:p-8 text-slate-900">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white border border-blue-200 text-blue-700 mb-3">
             📖 초등 5~6학년 문해력 필수 어휘
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             어휘 카드 짝맞추기 게임
           </h2>
-          <p className="text-blue-100 text-sm mt-1">
+          <p className="text-slate-600 text-sm mt-1">
             이름과 학습 단원을 선택하여 단어와 그 뜻을 쉽고 재미있게 연결해보세요.
           </p>
         </div>
 
-        <form onSubmit={handleStart} className="p-6 sm:p-8 space-y-6">
+        <form onSubmit={handleStart} className="p-4 sm:p-8 space-y-6">
           {errorMsg && (
             <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm font-semibold animate-shake">
               <AlertCircle className="w-5 h-5 shrink-0" />
@@ -281,7 +281,7 @@ export const GameSetup: React.FC<GameSetupProps> = ({
           {/* Start Button */}
           <button
             type="submit"
-            className="w-full py-4 px-6 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-base sm:text-lg rounded-xl shadow-lg shadow-blue-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+            className="w-full py-4 px-6 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base sm:text-lg rounded-xl shadow-lg shadow-blue-500/25 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
           >
             <Play className="w-5 h-5 fill-current" />
             <span>

@@ -53,19 +53,20 @@ export const TeacherAuthModal: React.FC<TeacherAuthModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
       <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden animate-scale-up">
         {/* Header */}
-        <div className="bg-slate-900 p-6 text-white relative flex items-center justify-between">
+        <div className="bg-blue-50 border-b border-blue-200 p-6 text-slate-900 relative flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-blue-600 rounded-2xl shadow-md text-white">
               <Lock className="w-6 h-6" />
             </div>
             <div>
               <h3 className="font-extrabold text-lg">선생님 전용 인증</h3>
-              <p className="text-xs text-slate-300">개별 학생 학습 기록 및 데이터 보호</p>
+              <p className="text-xs text-slate-600">개별 학생 학습 기록 및 데이터 보호</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-slate-800"
+            aria-label="인증 창 닫기"
+            className="text-slate-600 hover:text-blue-700 transition p-2 rounded-lg hover:bg-blue-100"
           >
             <X className="w-5 h-5" />
           </button>

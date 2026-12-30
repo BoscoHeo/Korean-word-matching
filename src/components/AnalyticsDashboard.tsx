@@ -450,26 +450,26 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
       {activeTab === 'live' && (
         <div className="space-y-6">
           {/* Live Status Bar */}
-          <div className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-blue-50 border border-blue-200 text-slate-900 rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-2xl animate-pulse">
+              <div className="p-3 bg-rose-500/20 text-rose-700 border border-rose-500/30 rounded-2xl animate-pulse">
                 <Radio className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-white flex items-center gap-2">
+                <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
                   <span>실시간 라이브 현황 모니터링</span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-300 border border-rose-500/40 font-extrabold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-rose-500/30 text-rose-800 border border-rose-500/40 font-extrabold">
                     LIVE
                   </span>
                 </h3>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   학생들의 실시간 게임 풀이 과정(진행률, 시간, 오답)을 즉시 추적합니다. (3초 자동 동기화)
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <label className="flex items-center gap-2 text-xs text-slate-300 font-bold bg-white/10 px-3 py-1.5 rounded-xl cursor-pointer hover:bg-white/15 transition">
+              <label className="flex items-center gap-2 text-xs text-slate-600 font-bold bg-white px-3 py-1.5 rounded-xl cursor-pointer hover:bg-blue-100 transition">
                 <input
                   type="checkbox"
                   checked={autoRefreshLive}

@@ -439,7 +439,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
       {/* Top Status Dashboard */}
       <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-5 mb-4">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold text-slate-800">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 bg-blue-100 text-blue-900 rounded-lg">
               👤 {studentName} {gradeClass && `(${gradeClass})`}
             </span>
@@ -528,7 +528,9 @@ export const GameBoard: React.FC<GameBoardProps> = ({
             }
 
             return (
-              <motion.div
+              <motion.button
+                type="button"
+                aria-pressed={isSelected}
                 key={card.cardId}
                 layout
                 initial={{ scale: 0.9, opacity: 0 }}
@@ -538,26 +540,26 @@ export const GameBoard: React.FC<GameBoardProps> = ({
                 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => handleCardClick(card)}
-                className={`group relative rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-center text-center cursor-pointer select-none transition-all duration-200 min-h-[110px] shadow-sm ${
+                className={`group relative rounded-2xl pt-8 px-3 pb-4 sm:p-5 flex flex-col items-center justify-center text-center cursor-pointer select-none transition-all duration-200 min-h-[110px] shadow-sm ${
                   isSelected
-                    ? 'bg-amber-500 text-white ring-4 ring-amber-300 shadow-md scale-[1.02]'
+                    ? 'bg-amber-100 text-amber-900 ring-4 ring-amber-300 shadow-md scale-[1.02]'
                     : isShaking
-                    ? 'bg-red-500 text-white ring-4 ring-red-300'
+                    ? 'bg-red-700 text-white ring-4 ring-red-300'
                     : card.type === 'word'
                     ? 'bg-blue-600 hover:bg-blue-700 text-white hover:-translate-y-1 hover:shadow-lg'
-                    : 'bg-emerald-600 hover:bg-emerald-700 text-white hover:-translate-y-1 hover:shadow-lg'
+                    : 'bg-emerald-700 hover:bg-emerald-800 text-white hover:-translate-y-1 hover:shadow-lg'
                 }`}
               >
-                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-black/15 text-white/90 uppercase">
+                <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-black tracking-wider bg-black/10 text-current uppercase">
                   {card.type === 'word' ? '어휘' : '뜻 풀이'}
-                </div>
+                </span>
 
-                <p className={`font-semibold tracking-tight leading-snug word-break-keep-all ${
+                <span className={`font-semibold tracking-tight leading-snug word-break-keep-all ${
                   card.type === 'word' ? 'text-lg sm:text-xl font-bold' : 'text-xs sm:text-sm font-medium'
                 }`}>
                   {card.text}
-                </p>
-              </motion.div>
+                </span>
+              </motion.button>
             );
           })}
         </AnimatePresence>
